@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaksoispumpun P1 &amp; P2 — v2a (Taso 1)</title>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #162033; --line: #334155;
+    --text: #f8fafc; --muted: #94a3b8; --p1: #38bdf8; --p2: #fb923c; --warn: #f59e0b; --ok: #22c55e;
+  }
+  * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  header {
+    background: #050914; border-bottom: 2px solid var(--p1); padding: 14px 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  h1 { margin: 0; font-size: 1.2rem; color: var(--p1); }
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 6px; font-weight: 700;
+    text-decoration: none; border: 1px solid var(--line); background: #1e293b; color: var(--text);
+  }
+  .btn-ok { background: var(--ok); color: #051109; border-color: var(--ok); }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .kpi { background: #070d1a; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .kpi strong { display: block; color: var(--muted); font-size: 0.82rem; }
+  .kpi span { font-size: 1.35rem; font-weight: 800; color: var(--warn); }
+  input[type="range"] { width: 100%; }
+  #errBar { display: none; background: #7f1d1d; color: #fecaca; padding: 10px 20px; }
+</style>
+</head>
+<body>
+<div id="errBar"></div>
+<header>
+  <div>
+    <h1>KAKSOISPUMPPU P1 &amp; P2 — v2a (TASO 1)</h1>
+    <div style="color:var(--muted); font-size:0.85rem;">Perusvirtaus, esiohjaus ja suora siirtymä Taso 2:een</div>
+  </div>
+  <div>
+    <a class="btn btn-ok" href="./level2.html">Avaa Taso 2 (v2a) →</a>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h2 style="margin-top:0; color:var(--p1);">Pikamittaus</h2>
+    <div class="grid">
+      <div>
+        <label>Vipu (%): <strong id="vLev">100</strong></label>
+        <input id="rLev" type="range" min="0" max="100" value="100" oninput="upd()">
+        <label style="display:block; margin-top:12px;">Esiohjaus a3 (bar): <strong id="vPil">40</strong></label>
+        <input id="rPil" type="range" min="20" max="48" value="40" oninput="upd()">
+      </div>
+      <div class="grid">
+        <div class="kpi"><strong>P1 virtaus</strong><span id="q1">153 l/m</span></div>
+        <div class="kpi"><strong>P2 virtaus</strong><span id="q2">153 l/m</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+window.addEventListener("error", (e) => {
+  const b = document.getElementById("errBar");
+  b.style.display = "block";
+  b.textContent = "JS-virhe: " + e.message;
+});
+function upd() {
+  const lev = +document.getElementById("rLev").value;
+  const pil = +document.getElementById("rPil").value;
+  document.getElementById("vLev").textContent = lev;
+  document.getElementById("vPil").textContent = pil;
+  const q = Math.round(40 + (lev / 100) * (pil / 40) * 113);
+  document.getElementById("q1").textContent = q + " l/m";
+  document.getElementById("q2").textContent = q + " l/m";
+}
+upd();
+</script>
+</body>
+</html>
